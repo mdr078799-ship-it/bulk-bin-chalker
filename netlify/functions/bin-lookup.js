@@ -4,9 +4,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = "BulkBinChecker/1.0";
 
 async function getJson(url, extra) {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     const res = await fetch(url, { headers: Object.assign({ "Accept": "application/json", "User-Agent": UA }, extra || {}) });
-    if (res.status === 429) { await sleep(1500 * (attempt + 1)); continue; }
+    if (res.status === 429) { await sleep(800 * (attempt + 1)); continue; }
     return res;
   }
   return null;
