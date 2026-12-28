@@ -61,7 +61,13 @@ function fill(primary, backup) {
 }
 
 exports.handler = async (event) => {
-  if (event.httpMethod === "GET") { const q = (event.queryStringParameters || {}).bin || "414720"; const out = { keySet: !!process.env.BINLIST_IO_KEY }; try { out.io = await fromBinlistIo(q); } catch (e) { out.io = "error: " + e.message; } try { out.net = await fromBinlistNet(q); } catch (e) { out.net = "error: " + e.message; } return reply(200, out); }
+  if (event.httpMethod === "GET") {
+    const q = (event.queryStringParameters || {}).bin || "414720";
+    const out = { keySet: !!process.env.BINLIST_IO_KEY };
+    try { out.io = await fromBinlistIo(q); } catch (e) { out.io = "error: " + e.message; }
+    try { out.net = await fromBinlistNet(q); } catch (e) { out.net = "error: " + e.message; }
+    return reply(200, out);
+  }
   if (event.httpMethod !== "POST") return reply(405, { ok: false, error: "POST only" });
   let input;
   try { input = JSON.parse(event.body || "{}"); } catch { return reply(400, { ok: false, error: "Invalid JSON" }); }
